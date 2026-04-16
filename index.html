@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeShield Solutions | AI-Powered Digital Risk Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   RESET & ROOT   LifeShield deep navy / electric blue / gold
+============================================================ */
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+:root{
+  --blue:#1A6BFF;
+  --blue-dim:#155ACC;
+  --blue-dark:#0D3D8F;
+  --deep:#040A1A;
+  --deep-mid:#070F25;
+  --gold:#F0A500;
+  --gold-dark:#C8870A;
+  --white:#FFFFFF;
+  --off-white:#EEF1F8;
+  --text-dark:#040A1A;
+  --text-muted:#3A4A6A;
+  --card-bg:rgba(26,107,255,0.04);
+  --card-border:rgba(26,107,255,0.18);
+}
+
+html{font-family:'Source Sans 3',sans-serif;}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#040A1A;}
+::-webkit-scrollbar-thumb{background:#1A6BFF;border-radius:3px;}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar{
+  width:100%;background:rgba(4,10,26,0.97);
+  padding:14px 8%;position:fixed;top:0;left:0;
+  z-index:1000;border-bottom:1px solid rgba(26,107,255,0.18);
+  backdrop-filter:blur(12px);
+}
+.nav-container{
+  max-width:1200px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;
+  color:var(--blue);letter-spacing:2px;
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+}
+.logo-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.logo-icon svg{width:22px;height:22px;}
+.logo span{color:var(--white);font-weight:400;}
+
+#navMenu{display:flex;gap:32px;align-items:center;}
+#navMenu a{
+  text-decoration:none;color:rgba(26,107,255,0.8);
+  font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  position:relative;transition:color 0.3s;font-family:'IBM Plex Mono',monospace;
+}
+#navMenu a::after{
+  content:"";position:absolute;left:0;bottom:-4px;
+  width:0;height:1px;background:var(--blue);transition:0.3s;
+}
+#navMenu a:hover{color:var(--blue);}
+#navMenu a:hover::after{width:100%;}
+.menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.menu-toggle span{width:24px;height:2px;background:var(--blue);display:block;transition:0.3s;}
+
+@media(max-width:900px){
+  #navMenu{
+    position:absolute;top:64px;left:0;width:100%;
+    background:rgba(4,10,26,0.98);flex-direction:column;padding:28px 0;gap:20px;display:none;
+    border-bottom:1px solid rgba(26,107,255,0.18);
+  }
+  #navMenu.active{display:flex;}
+  .menu-toggle{display:flex;}
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero-section{
+  position:relative;padding:150px 8% 100px;background:var(--deep);
+  overflow:hidden;min-height:100vh;display:flex;align-items:center;
+}
+.hero-section::before{
+  content:"";position:absolute;top:0;right:0;width:280px;height:280px;
+  background:var(--blue);opacity:0.07;clip-path:polygon(100% 0,0 0,100% 100%);
+}
+.hero-section::after{
+  content:"";position:absolute;bottom:0;left:0;width:300px;height:300px;
+  background:var(--gold);opacity:0.06;clip-path:polygon(0 100%,0 0,100% 100%);
+}
+.hero-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(26,107,255,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(26,107,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(26,107,255,0.04) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;
+}
+.hero-container{
+  max-width:1200px;margin:auto;
+  display:grid;grid-template-columns:1.1fr 0.9fr;
+  gap:70px;align-items:center;position:relative;z-index:2;width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(26,107,255,0.08);border:1px solid rgba(26,107,255,0.3);
+  color:var(--blue);font-size:11px;font-weight:700;letter-spacing:3px;
+  padding:6px 16px;border-radius:3px;text-transform:uppercase;
+  margin-bottom:20px;font-family:'IBM Plex Mono',monospace;
+}
+.hero-badge::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);
+  animation:pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.6);}}
+.hero-left h1{
+  font-family:'Rajdhani',sans-serif;font-size:54px;line-height:1.12;
+  color:var(--blue);margin-bottom:8px;letter-spacing:1px;
+}
+.hero-left h1 span{color:var(--white);}
+.hero-divider{
+  width:70px;height:2px;background:linear-gradient(90deg,var(--blue),transparent);
+  margin:18px 0 24px;
+}
+.hero-text{color:#8A9DBB;font-size:17px;line-height:1.85;margin-bottom:35px;max-width:520px;}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-blue{
+  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+  color:var(--white);padding:14px 32px;border-radius:4px;
+  text-decoration:none;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+  transition:0.3s;box-shadow:0 4px 20px rgba(26,107,255,0.25);font-family:'IBM Plex Mono',monospace;
+}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,107,255,0.4);}
+.btn-outline-blue{
+  border:1px solid var(--blue);color:var(--blue);padding:14px 32px;border-radius:4px;
+  text-decoration:none;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+  transition:0.3s;font-family:'IBM Plex Mono',monospace;
+}
+.btn-outline-blue:hover{background:rgba(26,107,255,0.08);}
+.hero-right{position:relative;}
+.hero-card{
+  background:rgba(26,107,255,0.04);border:1px solid rgba(26,107,255,0.18);
+  border-radius:12px;padding:35px;backdrop-filter:blur(8px);position:relative;overflow:hidden;
+}
+.hero-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--blue),var(--gold));
+}
+.hero-card-title{
+  font-family:'IBM Plex Mono',monospace;color:var(--blue);
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;
+}
+.hero-stat{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 0;border-bottom:1px solid rgba(26,107,255,0.08);
+}
+.hero-stat:last-child{border-bottom:none;}
+.stat-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+.stat-dot.gold{background:var(--gold);}
+.stat-label{color:#8A9DBB;font-size:14px;flex:1;}
+.stat-val{color:var(--blue);font-weight:700;font-size:16px;font-family:'Rajdhani',sans-serif;letter-spacing:1px;}
+
+@media(max-width:900px){
+  .hero-section{padding:120px 6% 80px;min-height:auto;}
+  .hero-container{grid-template-columns:1fr;gap:50px;text-align:center;}
+  .hero-left h1{font-size:32px;}
+  .hero-divider{margin:16px auto 22px;}
+  .hero-text{font-size:15px;margin:0 auto 28px;max-width:95%;}
+  .hero-buttons{justify-content:center;}
+  .btn-blue,.btn-outline-blue{padding:13px 24px;font-size:12px;}
+}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+.about-section{padding:130px 8%;background:var(--deep-mid);position:relative;overflow:hidden;}
+.about-section::before{
+  content:"";position:absolute;top:0;right:0;width:250px;height:250px;
+  background:var(--gold);opacity:0.05;clip-path:polygon(100% 0,0 0,100% 100%);
+}
+.about-section::after{
+  content:"";position:absolute;bottom:0;left:0;width:250px;height:250px;
+  background:var(--blue);opacity:0.04;clip-path:polygon(0 100%,0 0,100% 100%);
+}
+.about-container{
+  max-width:1100px;margin:auto;display:grid;grid-template-columns:1.3fr 1fr;
+  gap:80px;align-items:center;position:relative;z-index:2;
+}
+.section-label{
+  display:inline-block;color:var(--blue);font-size:11px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;font-family:'IBM Plex Mono',monospace;
+}
+.section-title{
+  font-family:'Rajdhani',sans-serif;font-size:40px;color:var(--blue);
+  line-height:1.2;margin-bottom:8px;letter-spacing:1px;
+}
+.section-divider{
+  width:70px;height:2px;background:linear-gradient(90deg,var(--blue),transparent);margin:14px 0 26px;
+}
+.about-left p{color:#8A9DBB;line-height:1.85;margin-bottom:20px;font-size:16px;max-width:520px;}
+.about-features{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.feature-tag{
+  background:rgba(26,107,255,0.06);border:1px solid rgba(26,107,255,0.18);
+  color:rgba(26,107,255,0.9);padding:10px 16px;border-radius:5px;
+  font-size:12px;font-weight:700;letter-spacing:0.5px;font-family:'IBM Plex Mono',monospace;
+}
+.founder-box{
+  background:rgba(26,107,255,0.04);border:1px solid rgba(26,107,255,0.18);
+  padding:38px;border-radius:12px;position:relative;
+}
+.founder-box::before{
+  content:'"';position:absolute;top:-20px;left:28px;
+  font-size:80px;color:var(--blue);opacity:0.12;font-family:'Rajdhani',sans-serif;line-height:1;
+}
+.founder-box::after{
+  content:"";position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--blue),transparent);border-radius:12px 12px 0 0;
+}
+.founder-box-title{
+  font-family:'Rajdhani',sans-serif;color:var(--blue);
+  font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;
+}
+.founder-box-div{width:50px;height:2px;background:var(--blue);margin-bottom:18px;}
+.founder-box p{color:#8A9DBB;line-height:1.8;margin-bottom:16px;font-size:15px;}
+.founder-box p strong{color:rgba(26,107,255,0.9);}
+.contact-founder-btn{
+  display:inline-block;padding:10px 22px;background:var(--blue);color:var(--white);
+  text-decoration:none;border-radius:4px;font-weight:700;font-size:12px;
+  letter-spacing:1px;text-transform:uppercase;margin-top:4px;transition:0.3s;
+  font-family:'IBM Plex Mono',monospace;
+}
+.contact-founder-btn:hover{background:#3D84FF;}
+
+@media(max-width:900px){
+  .about-section{padding:90px 6%;}
+  .about-container{grid-template-columns:1fr;gap:50px;text-align:center;}
+  .section-divider{margin:14px auto 24px;}
+  .about-left p{margin:0 auto 18px;max-width:95%;}
+  .about-features{grid-template-columns:1fr;max-width:300px;margin:20px auto 0;}
+  .feature-tag{text-align:center;}
+  .founder-box{text-align:center;}
+  .founder-box-div{margin:8px auto 18px;}
+}
+
+/* ============================================================
+   PROCESS
+============================================================ */
+.process-section{padding:130px 8%;background:var(--off-white);position:relative;overflow:hidden;}
+.process-section::before{
+  content:"";position:absolute;top:0;right:0;width:250px;height:250px;
+  background:var(--blue);opacity:0.07;clip-path:polygon(100% 0,0 0,100% 100%);
+}
+.process-section::after{
+  content:"";position:absolute;bottom:0;left:0;width:260px;height:260px;
+  background:var(--deep);opacity:0.07;clip-path:polygon(0 100%,0 0,100% 100%);
+}
+.process-container{max-width:1200px;margin:auto;text-align:center;position:relative;z-index:2;}
+.process-container .section-title{color:var(--text-dark);}
+.process-container .section-label{color:var(--gold-dark);}
+.process-container .section-divider{margin:14px auto 26px;background:linear-gradient(90deg,var(--blue-dim),transparent);}
+.process-sub{max-width:660px;margin:0 auto 60px;color:#3A4A6A;line-height:1.8;font-size:16px;}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.process-card{
+  background:var(--white);padding:28px 22px;border-radius:10px;
+  border:1px solid #C0CCDF;border-top:4px solid var(--blue);
+  text-align:left;transition:0.35s;box-shadow:0 4px 20px rgba(0,0,0,0.04);
+}
+.process-card:hover{
+  transform:translateY(-8px);box-shadow:0 20px 40px rgba(26,107,255,0.12);border-top-color:var(--gold);
+}
+.process-card-img{
+  width:100%;height:140px;object-fit:cover;background:var(--deep);
+  border-radius:7px;margin-bottom:16px;display:block;
+}
+.step-badge{
+  display:inline-block;background:var(--blue);color:var(--white);
+  font-size:11px;font-weight:700;padding:5px 14px;border-radius:3px;
+  letter-spacing:1px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;
+}
+.process-card h3{
+  font-family:'Rajdhani',sans-serif;margin-bottom:10px;
+  color:var(--text-dark);font-size:18px;letter-spacing:0.5px;
+}
+.process-card p{color:#3A4A6A;font-size:14px;line-height:1.65;}
+
+@media(max-width:1000px){.process-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){
+  .process-section{padding:80px 6%;}
+  .process-container .section-title{font-size:26px;}
+  .process-sub{font-size:14px;margin-bottom:40px;}
+  .process-grid{grid-template-columns:1fr;}
+}
+
+/* ============================================================
+   PLATFORM
+============================================================ */
+.platform-section{padding:130px 8%;background:var(--deep);position:relative;overflow:hidden;}
+.platform-section::before{
+  content:"";position:absolute;top:0;right:0;width:250px;height:250px;
+  background:var(--blue);opacity:0.06;clip-path:polygon(100% 0,0 0,100% 100%);
+}
+.platform-section::after{
+  content:"";position:absolute;bottom:0;left:0;width:260px;height:260px;
+  background:var(--gold);opacity:0.05;clip-path:polygon(0 100%,0 0,100% 100%);
+}
+.platform-container{max-width:1200px;margin:auto;text-align:center;position:relative;z-index:2;}
+.platform-container .section-title{color:var(--blue);}
+.platform-container .section-label{color:var(--gold-dark);}
+.platform-container .section-divider{margin:14px auto 26px;background:linear-gradient(90deg,var(--blue),transparent);}
+.platform-sub{max-width:660px;margin:0 auto 60px;color:#8A9DBB;line-height:1.8;font-size:16px;}
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.platform-card{
+  background:var(--card-bg);border:1px solid var(--card-border);
+  padding:30px 25px;border-radius:10px;text-align:left;transition:0.35s;position:relative;overflow:hidden;
+}
+.platform-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--blue),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:0.4s;
+}
+.platform-card:hover{
+  transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  border-color:rgba(26,107,255,0.35);
+}
+.platform-card:hover::before{transform:scaleX(1);}
+.platform-card-img{
+  width:100%;height:145px;object-fit:cover;background:var(--deep);
+  border-radius:7px;margin-bottom:18px;display:block;
+}
+.element-badge{
+  display:inline-block;background:rgba(240,165,0,0.10);border:1px solid rgba(240,165,0,0.28);
+  color:#F0C060;font-size:11px;font-weight:700;padding:4px 12px;border-radius:3px;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;
+}
+.platform-card h3{
+  font-family:'Rajdhani',sans-serif;color:rgba(26,107,255,0.9);
+  font-size:18px;margin-bottom:10px;letter-spacing:0.5px;
+}
+.platform-card p.short-text{color:#8A9DBB;font-size:13px;margin-bottom:12px;font-style:italic;}
+.platform-card p.more-text{color:#607080;font-size:14px;line-height:1.65;display:none;margin-bottom:14px;}
+.platform-card.open p.more-text{display:block;}
+.learn-btn{
+  background:none;border:1px solid rgba(26,107,255,0.3);color:var(--blue);
+  font-size:12px;font-weight:700;padding:7px 16px;border-radius:3px;cursor:pointer;
+  letter-spacing:1px;text-transform:uppercase;transition:0.3s;font-family:'IBM Plex Mono',monospace;
+}
+.learn-btn:hover{background:rgba(26,107,255,0.08);border-color:var(--blue);}
+
+@media(max-width:1000px){.platform-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.platform-section{padding:80px 6%;}.platform-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   MARKET STRIP
+============================================================ */
+.market-strip{
+  padding:80px 8%;
+  background:linear-gradient(135deg,#020614,#070F25,#040A1E);
+  position:relative;overflow:hidden;
+  border-top:1px solid rgba(26,107,255,0.12);border-bottom:1px solid rgba(26,107,255,0.12);
+}
+.market-strip::before{
+  content:"";position:absolute;top:0;right:0;width:200px;height:200px;
+  background:rgba(0,0,0,0.15);clip-path:polygon(100% 0,0 0,100% 100%);
+}
+.market-strip::after{
+  content:"";position:absolute;bottom:0;left:0;width:200px;height:200px;
+  background:rgba(0,0,0,0.1);clip-path:polygon(0 100%,0 0,100% 100%);
+}
+.stats-grid{
+  max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);
+  gap:30px;text-align:center;position:relative;z-index:2;
+}
+.stat-item{border-right:1px solid rgba(26,107,255,0.15);padding:10px 20px;}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:'Rajdhani',sans-serif;font-size:42px;color:var(--blue);
+  font-weight:700;display:block;margin-bottom:8px;letter-spacing:1px;
+}
+.stat-desc{color:rgba(255,255,255,0.7);font-size:14px;line-height:1.5;}
+
+@media(max-width:900px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(26,107,255,0.12);padding:16px;}
+  .stat-item:last-child{border-bottom:none;}
+}
+@media(max-width:500px){.stats-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   PRICING
+============================================================ */
+.pricing-section{padding:130px 8%;background:var(--off-white);position:relative;overflow:hidden;}
+.pricing-section::before{
+  content:"";position:absolute;top:0;right:0;width:240px;height:240px;
+  background:var(--blue);opacity:0.06;clip-path:polygon(100% 0,0 0,100% 100%);
+}
+.pricing-section::after{
+  content:"";position:absolute;bottom:0;left:0;width:250px;height:250px;
+  background:var(--deep);opacity:0.05;clip-path:polygon(0 100%,0 0,100% 100%);
+}
+.pricing-container{max-width:1100px;margin:auto;text-align:center;position:relative;z-index:2;}
+.pricing-container .section-title{color:var(--text-dark);}
+.pricing-container .section-label{color:var(--gold-dark);}
+.pricing-container .section-divider{margin:14px auto 26px;background:linear-gradient(90deg,var(--blue-dim),transparent);}
+.pricing-sub{max-width:580px;margin:0 auto 55px;color:#3A4A6A;line-height:1.8;font-size:16px;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.price-card{
+  background:var(--white);border:1px solid #BCC8DF;padding:38px 30px;border-radius:10px;
+  text-align:left;transition:0.35s;position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.04);
+}
+.price-card.featured{
+  background:var(--deep);border-color:var(--blue);border-top:4px solid var(--blue);
+  box-shadow:0 10px 40px rgba(26,107,255,0.18);transform:scale(1.04);
+}
+.price-card:not(.featured){border-top:4px solid #A0B4CC;}
+.price-card:hover:not(.featured){transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.08);}
+.price-tag{
+  display:inline-block;background:rgba(26,107,255,0.08);border:1px solid rgba(26,107,255,0.22);
+  color:var(--blue);font-size:11px;font-weight:700;letter-spacing:2px;
+  padding:5px 12px;border-radius:3px;text-transform:uppercase;margin-bottom:16px;
+  font-family:'IBM Plex Mono',monospace;
+}
+.price-card.featured .price-tag{background:rgba(26,107,255,0.15);}
+.price-card h3{font-family:'Rajdhani',sans-serif;font-size:24px;margin-bottom:6px;color:var(--text-dark);letter-spacing:0.5px;}
+.price-card.featured h3{color:var(--blue);}
+.price-card > p{color:#607080;font-size:14px;margin-bottom:4px;}
+.price-card.featured > p{color:#8A9DBB;}
+.price-amount{
+  font-family:'Rajdhani',sans-serif;font-size:34px;font-weight:700;
+  color:var(--blue-dim);margin:16px 0 6px;display:block;
+}
+.price-card.featured .price-amount{color:var(--blue);}
+.price-unit{color:#888;font-size:13px;margin-bottom:22px;}
+.price-card.featured .price-unit{color:#8A9DBB;}
+.price-features{list-style:none;margin-bottom:28px;}
+.price-features li{
+  padding:9px 0;border-bottom:1px solid rgba(0,0,0,0.06);
+  color:#3A4A6A;font-size:14px;display:flex;gap:10px;align-items:flex-start;
+}
+.price-card.featured .price-features li{border-bottom-color:rgba(255,255,255,0.07);color:#8A9DBB;}
+.price-features li:last-child{border-bottom:none;}
+.check{color:var(--blue);font-weight:700;flex-shrink:0;}
+.price-card.featured .check{color:var(--gold);}
+.price-btn{
+  display:block;text-align:center;padding:13px;border-radius:5px;
+  text-decoration:none;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+  transition:0.3s;font-family:'IBM Plex Mono',monospace;
+}
+.price-btn-outline{border:1px solid var(--deep);color:var(--deep);}
+.price-btn-outline:hover{background:var(--deep);color:var(--white);}
+.price-btn-blue{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:var(--white);}
+.price-btn-blue:hover{filter:brightness(1.1);}
+
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;}.price-card.featured{transform:scale(1);}}
+@media(max-width:600px){.pricing-section{padding:80px 6%;}.pricing-container .section-title{font-size:26px;}}
+
+/* ============================================================
+   FAQ
+============================================================ */
+.faq-section{padding:130px 8%;background:var(--deep);position:relative;overflow:hidden;}
+.faq-section::before{
+  content:"";position:absolute;top:0;right:0;width:240px;height:240px;
+  background:var(--blue);opacity:0.06;clip-path:polygon(100% 0,0 0,100% 100%);
+}
+.faq-section::after{
+  content:"";position:absolute;bottom:0;left:0;width:250px;height:250px;
+  background:var(--gold);opacity:0.05;clip-path:polygon(0 100%,0 0,100% 100%);
+}
+.faq-container{max-width:800px;margin:auto;position:relative;z-index:2;}
+.faq-header{text-align:center;margin-bottom:50px;}
+.faq-header .section-title{color:var(--blue);}
+.faq-header .section-label{color:var(--gold-dark);}
+.faq-header .section-divider{margin:14px auto 20px;}
+.faq-item{border-bottom:1px solid rgba(26,107,255,0.12);padding:20px 0;}
+.faq-question{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:20px;}
+.faq-question h4{
+  font-family:'Rajdhani',sans-serif;color:rgba(26,107,255,0.9);
+  font-size:17px;font-weight:600;letter-spacing:0.3px;
+}
+.faq-icon{color:var(--blue);font-size:20px;font-weight:300;flex-shrink:0;transition:0.3s;font-family:'IBM Plex Mono',monospace;}
+.faq-answer{display:none;color:#607080;font-size:15px;line-height:1.75;padding-top:14px;}
+.faq-item.open .faq-answer{display:block;}
+.faq-item.open .faq-icon{transform:rotate(45deg);color:var(--gold);}
+
+@media(max-width:600px){.faq-section{padding:80px 6%;}.faq-question h4{font-size:15px;}}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+.contact-section{padding:130px 8%;background:var(--deep-mid);position:relative;overflow:hidden;}
+.contact-section::before{
+  content:"";position:absolute;top:0;right:0;width:240px;height:240px;
+  background:var(--blue);opacity:0.06;clip-path:polygon(100% 0,0 0,100% 100%);
+}
+.contact-section::after{
+  content:"";position:absolute;bottom:0;left:0;width:250px;height:250px;
+  background:var(--gold);opacity:0.06;clip-path:polygon(0 100%,0 0,100% 100%);
+}
+.contact-container{
+  max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;
+  gap:70px;align-items:start;position:relative;z-index:2;
+}
+.contact-left .section-title{color:var(--blue);}
+.contact-left .section-label{color:var(--gold-dark);}
+.contact-left .section-divider{background:linear-gradient(90deg,var(--blue),transparent);}
+.contact-left p{color:#8A9DBB;line-height:1.8;font-size:16px;margin-bottom:30px;}
+.contact-info-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;}
+.contact-icon{
+  width:38px;height:38px;background:rgba(26,107,255,0.08);border:1px solid rgba(26,107,255,0.18);
+  border-radius:5px;display:flex;align-items:center;justify-content:center;
+  color:var(--blue);font-size:16px;flex-shrink:0;
+}
+.contact-info-text strong{color:rgba(26,107,255,0.9);font-size:13px;display:block;margin-bottom:3px;}
+.contact-info-text span{color:#607080;font-size:14px;}
+.contact-form{display:flex;flex-direction:column;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
+.form-group input,.form-group select,.form-group textarea{
+  background:rgba(26,107,255,0.04);border:1px solid rgba(26,107,255,0.18);
+  color:var(--white);padding:12px 16px;border-radius:5px;font-size:14px;
+  font-family:'Source Sans 3',sans-serif;outline:none;transition:0.3s;
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#607080;}
+.form-group select option{background:#070F25;color:var(--white);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--blue);background:rgba(26,107,255,0.07);
+}
+.form-group textarea{min-height:120px;resize:vertical;}
+.form-submit{
+  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+  color:var(--white);border:none;padding:14px 28px;border-radius:5px;
+  font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;transition:0.3s;font-family:'IBM Plex Mono',monospace;
+}
+.form-submit:hover{filter:brightness(1.15);transform:translateY(-2px);}
+
+@media(max-width:900px){.contact-section{padding:90px 6%;}.contact-container{grid-template-columns:1fr;gap:50px;}}
+@media(max-width:600px){.contact-section{padding:80px 6%;}.contact-left .section-title{font-size:26px;}}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer{background:#020510;padding:70px 8% 30px;border-top:1px solid rgba(26,107,255,0.12);}
+.footer-grid{
+  max-width:1100px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:50px;margin-bottom:50px;
+}
+.footer-brand .logo-wrap{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-brand .logo-icon-sm{
+  width:32px;height:32px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+  border-radius:7px;display:flex;align-items:center;justify-content:center;
+}
+.footer-brand .logo-icon-sm svg{width:18px;height:18px;}
+.footer-brand .logo-text{
+  font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;
+  color:var(--blue);letter-spacing:2px;
+}
+.footer-brand .logo-text span{color:var(--white);font-weight:400;}
+.footer-brand p{color:#3A4A6A;font-size:14px;line-height:1.8;max-width:340px;}
+.footer-col h4{
+  font-family:'Rajdhani',sans-serif;color:var(--blue);
+  font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;
+}
+.footer-col a{display:block;color:#3A4A6A;font-size:14px;text-decoration:none;margin-bottom:10px;transition:color 0.3s;}
+.footer-col a:hover{color:var(--blue);}
+.footer-bottom{
+  max-width:1100px;margin:auto;padding-top:28px;
+  border-top:1px solid rgba(26,107,255,0.08);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{color:#304050;font-size:13px;}
+.footer-bottom p span{color:var(--blue);}
+
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:35px;}
+  .footer-brand{grid-column:span 2;}
+}
+@media(max-width:600px){
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-brand{grid-column:auto;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo">
+      LifeShield<span> Solutions</span>
+    </a>
+
+    <div id="navMenu">
+      <a href="#about">About</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#platform">Technology</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>   
+  </div>
+</nav>
+<!-- ===================== HERO ===================== -->
+<section class="hero-section" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-container">
+    <div class="hero-left">
+      <div class="hero-badge">TRL 7 Validated · UK Digital Safety Innovation</div>
+      <h1>The UK's First <span>AI-Powered</span><br>"Viewer Persona" <span>Digital</span><br>Risk <span>Simulator</span></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-text">
+        LifeShield Solutions bridges the critical "digital exposure gap" for non-technical users  specifically jobseekers, immigrants, and vulnerable groups  by simulating how recruiters, visa officers, or scammers see your digital footprint before high-stakes life events occur, with sub-2-second predictive intelligence.
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-blue">Request a Demo →</a>
+        <a href="#platform" class="btn-outline-blue">Explore Technology</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-title">// TRL 7 Performance Metrics</div>
+        <div class="hero-stat">
+          <div class="stat-dot"></div>
+          <span class="stat-label">Viewer Persona Simulation Latency</span>
+          <span class="stat-val">&lt;2 sec</span>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-dot"></div>
+          <span class="stat-label">LEPTS Risk Scoring Accuracy</span>
+          <span class="stat-val">94%+</span>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-dot"></div>
+          <span class="stat-label">Scam Prediction Precision (BSVFE)</span>
+          <span class="stat-val">80%+</span>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-dot"></div>
+          <span class="stat-label">Simulation Capacity (Daily)</span>
+          <span class="stat-val">15,000</span>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-dot gold"></div>
+          <span class="stat-label">UK Jobseekers Exposed to Algo Screening</span>
+          <span class="stat-val" style="color:var(--gold)">32M+</span>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-dot gold"></div>
+          <span class="stat-label">Total Addressable Market (UK)</span>
+          <span class="stat-val" style="color:var(--gold)">£181M</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="about-section" id="about">
+  <div class="about-container">
+    <div class="about-left">
+      <div class="section-label">About LifeShield Solutions</div>
+      <h2 class="section-title">Closing the Digital<br>Exposure Gap</h2>
+      <div class="section-divider"></div>
+      <p>
+        LifeShield Solutions introduces an innovative human-AI hybrid platform that empowers non-technical users  specifically jobseekers, immigrants, and vulnerable groups  to evaluate and manage their online exposure before potential harm occurs.
+      </p>
+      <p>
+        Unlike static privacy tools or reactive identity theft monitors, LifeShield functions as a <strong style="color:rgba(26,107,255,0.9)">"Digital Bodyguard"</strong>  combining advanced Large Language Models, shadow-data aggregation, and behavioral forecasting to simulate how specific external actors interpret a user's digital footprint during critical life events.
+      </p>
+      <p>
+        Fully aligned with the UK Online Safety Act 2023, GDPR, and Cyber Essentials Plus  transforming passive digital hygiene into a proactive, predictive defence shield for every UK citizen.
+      </p>
+      <div class="about-features">
+        <div class="feature-tag">UK Online Safety Act 2023</div>
+        <div class="feature-tag">GDPR Article 17 Compliant</div>
+        <div class="feature-tag">Cyber Essentials Plus</div>
+        <div class="feature-tag">ISO/IEC 27001 Aligned</div>
+        <div class="feature-tag">98.52% Gross Margin</div>
+        <div class="feature-tag">TRL 7 Validated</div>
+      </div>
+    </div>
+    <div class="founder-box">
+      <div class="founder-box-title">Founder &amp; CEO</div>
+      <div class="founder-box-div"></div>
+      <p>
+        <strong>Usman Mahmood</strong> is a Digital Marketing specialist with over 6 years of experience in data-driven user engagement, SEO, and strategic online positioning.
+      </p>
+      <p>
+        Holding an <strong>MSc in Digital Marketing from Middlesex University London</strong>, his deep understanding of how algorithms and recruiters interpret digital data is the driving force behind LifeShield's unique "Viewer Persona" simulation logic.
+      </p>
+      <p>
+        His proven track record of achieving <strong>over 40% increases in event engagement</strong> ensures the platform's persona algorithms are grounded in real-world recruiter and employer standards.
+      </p>
+      <a href="#contact" class="contact-founder-btn">Contact the Founder →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section class="process-section" id="how-it-works">
+  <div class="process-container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Securing Your Digital Life-Event Journey</h2>
+    <div class="section-divider"></div>
+    <p class="process-sub">
+      Every user life event passes through LifeShield's four-stage intelligence pipeline  converting fragmented digital traces into real-time risk simulation, persona-specific exposure scores, and one-click compliance playbooks.
+    </p>
+    <div class="process-grid">
+
+      <div class="process-card">
+        <img src="life1.png" class="process-card-img" alt="Life Event Selection">
+        <div class="step-badge">STEP 01</div>
+        <h3>Life Event Selection</h3>
+        <p>Users select a high-stakes life event  "Job Hunt," "Visa Renewal," "Scam Recovery." The system activates the relevant viewer persona template and shadow-profile aggregation pipeline instantly.</p>
+      </div>
+
+      <div class="process-card">
+        <img src="life2.png" class="process-card-img" alt="Persona Twin Simulation">
+        <div class="step-badge">STEP 02</div>
+        <h3>Viewer Persona Simulation (LEPTS)</h3>
+        <p>The LEPTS engine generates an ephemeral AI "viewer twin"  a UK Visa Officer, Fortune 500 Recruiter, or Scammer Bot  that scans the user's aggregated digital footprint to produce a real-time credibility and exposure risk score.</p>
+      </div>
+
+      <div class="process-card">
+        <img src="life3.png" class="process-card-img" alt="Scam Vulnerability Forecast">
+        <div class="step-badge">STEP 03</div>
+        <h3>Behavioral Scam Forecasting (BSVFE)</h3>
+        <p>The BSVFE engine analyses digital interaction patterns  such as response speed to strangers and link-click propensity  to produce a forward-looking scam vulnerability score mapped against UK Action Fraud taxonomies.</p>
+      </div>
+
+      <div class="process-card">
+        <img src="life4.png" class="process-card-img" alt="Hygiene Playbook">
+        <div class="step-badge">STEP 04</div>
+        <h3>One-Click Compliance Playbook</h3>
+        <p>Critical exposures instantly generate executable "hardening" playbooks  automated DMCA templates, account hibernation scripts, and GDPR Right-to-be-Forgotten requests  enabling users to secure their digital life in one click.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PLATFORM ===================== -->
+<section class="platform-section" id="platform">
+  <div class="platform-container">
+    <div class="section-label">Core Technology</div>
+    <h2 class="section-title">Five Proprietary Digital Safety Engines</h2>
+    <div class="section-divider"></div>
+    <p class="platform-sub">
+      The LifeShield framework is powered by five distinct AI innovation layers  each a defensible component in the UK's first proactive life-event–driven digital risk simulator, purpose-built for non-technical users.
+    </p>
+    <div class="platform-grid">
+
+      <div class="platform-card" id="card-a">
+        <img src="life5.png" class="platform-card-img" alt="LEPTS Engine">
+        <div class="element-badge">Engine A · LEPTS</div>
+        <h3>Life Event-Driven Viewer Persona Twin Simulator</h3>
+        <p class="short-text">Ephemeral AI personas scanning your digital footprint from a recruiter's or visa officer's perspective.</p>
+        <p class="more-text">Generates temporary AI personas  such as a "UK Home Office Official" or "Fortune 500 Recruiter"  programmed with lightweight behavioral templates to scan a user's aggregated public footprint. Produces credibility scores and "invisible red flag" reports within sub-2-second latency. Viewer twins exist temporarily and are deleted post-simulation, ensuring privacy-by-design compliance. Patent filings in progress with UKIPO for this unique external-actor simulation architecture.</p>
+        <button class="learn-btn" onclick="toggleCard('card-a',this)">Learn More</button>
+      </div>
+
+      <div class="platform-card" id="card-b">
+        <img src="life6.png" class="platform-card-img" alt="BSVFE Engine">
+        <div class="element-badge">Engine B · BSVFE</div>
+        <h3>Behavioral Scam-Vulnerability Forecasting Engine</h3>
+        <p class="short-text">First platform to map personal interaction patterns to UK Action Fraud taxonomies for predictive fraud prevention.</p>
+        <p class="more-text">Analyses multichannel digital interaction signals  emoji overuse, response speed to unknown contacts, click-rates on unverified links  to produce a forward-looking "scam-proneness" score. Maps behavioral patterns to UK Action Fraud National Fraud & Cyber Crime taxonomies, creating a proprietary competitive moat. The engine shifts fraud protection from reactive recovery to proactive prevention, forecasting social engineering susceptibility before a scammer contacts the user.</p>
+        <button class="learn-btn" onclick="toggleCard('card-b',this)">Learn More</button>
+      </div>
+
+      <div class="platform-card" id="card-c">
+        <img src="life7.png" class="platform-card-img" alt="RSPMF Engine">
+        <div class="element-badge">Engine C · RSPMF</div>
+        <h3>Regulatory Shadow Profile Mapping Framework</h3>
+        <p class="short-text">Aggregates "shadow data" from brokers and public APIs, then scores it against the UK Online Safety Act and GDPR.</p>
+        <p class="more-text">Constructs a comprehensive "shadow profile" by aggregating data from public APIs, data brokers, and social platforms  representing exactly what external parties can access about the user. Scores these exposures against UK Online Safety Act 2023 and GDPR Article 17 mandates to identify legal and reputational gaps. Outputs plain-language compliance insights and executable "Right to be Forgotten" request templates, making complex data law accessible to non-technical individuals.</p>
+        <button class="learn-btn" onclick="toggleCard('card-c',this)">Learn More</button>
+      </div>
+
+      <div class="platform-card" id="card-d">
+        <img src="life8.png" class="platform-card-img" alt="ADHPG Engine">
+        <div class="element-badge">Engine D · ADHPG</div>
+        <h3>Adaptive Digital Hygiene Playbook Generator</h3>
+        <p class="short-text">One-click executable hardening playbooks tailored to specific life events  not generic security advice.</p>
+        <p class="more-text">Translates AI risk predictions into simple, executable step-by-step "hardening" actions  automated DMCA takedown templates, account hibernation scripts, and bulk privacy settings lockdowns  all tailored to the specific life event selected. Unlike static security guides, playbooks adapt dynamically based on whether the user is job hunting, renewing a visa, or recovering from a scam. Guidance is context-specific, legally grounded, and designed for non-technical users to execute without external assistance.</p>
+        <button class="learn-btn" onclick="toggleCard('card-d',this)">Learn More</button>
+      </div>
+
+      <div class="platform-card" id="card-e">
+        <img src="life9.png" class="platform-card-img" alt="HAHRMFL Loop">
+        <div class="element-badge">Engine E · HAHRMFL</div>
+        <h3>Human-AI Hybrid Risk Mitigation Feedback Loop</h3>
+        <p class="short-text">AI handles 80% of simulations; human experts review complex edge cases  ensuring nuanced, culturally sensitive accuracy.</p>
+        <p class="more-text">Combines automated AI simulations with expert human oversight for complex edge cases  such as nuanced visa documentation scenarios or unique harassment situations. Human specialists refine the AI's predictive logic through a continuous reinforcement learning architecture. All simulations are processed using federated data principles, ensuring viewer twins exist only temporarily. This hybrid model ensures recommendations for high-stakes events maintain cultural sensitivity and absolute accuracy, exceeding the ICO's Guidance on AI and Data Protection.</p>
+        <button class="learn-btn" onclick="toggleCard('card-e',this)">Learn More</button>
+      </div>
+
+      <div class="platform-card" id="card-f">
+        <img src="life10.png" class="platform-card-img" alt="Safety Kiosks">
+        <div class="element-badge">Architecture</div>
+        <h3>Edge AI Safety Kiosk Infrastructure</h3>
+        <p class="short-text">Offline-capable community kiosks delivering digital risk audits where internet access is unreliable.</p>
+        <p class="more-text">Portable, encrypted touch-screen terminals deployed in community centres, Jobcentres, and immigration hubs  enabling digital risk assessments for residents without reliable home internet access. Powered by NVIDIA Jetson Orin and Raspberry Pi 5 for local edge AI inference, ensuring sensitive behavioral signals never leave the device. Each kiosk includes a 1-year maintenance contract and integrates seamlessly into LifeShield's cloud SaaS platform, creating a hardware-software revenue synergy while supporting the UK's Digital Safety Equity agenda.</p>
+        <button class="learn-btn" onclick="toggleCard('card-f',this)">Learn More</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARKET STRIP ===================== -->
+<section class="market-strip">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num">£1.8B</span>
+      <div class="stat-desc">UK consumer cybersecurity market projected by 2027  "Online Safety" the fastest-growing sub-segment</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">£181M</span>
+      <div class="stat-desc">Total Addressable Market across recruitment, immigration, government, fintech &amp; HR-Tech sectors</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">98.52%</span>
+      <div class="stat-desc">Gross margin of LifeShield's high-efficiency SaaS model  cloud-native, low marginal cost</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">£3.03M</span>
+      <div class="stat-desc">Projected Annual Revenue by Year 5 with net profit margin reaching 24.57%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-container">
+    <div class="section-label">Licensing &amp; Pricing</div>
+    <h2 class="section-title">Enterprise-Grade Digital Safety AI.<br>Fraction of the Cost.</h2>
+    <div class="section-divider"></div>
+    <p class="pricing-sub">
+      A LifeShield Professional subscription represents less than 5% of the cost of a single digital reputation consultant or legal intervention  delivering continuous digital risk simulation and regulatory compliance year-round.
+    </p>
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-tag">Basic Tier</div>
+        <h3>Small Institution</h3>
+        <p>For small recruitment boutiques, local immigration advisors, and NGOs requiring core digital risk simulation.</p>
+        <span class="price-amount">£199</span>
+        <div class="price-unit">per month · billed annually</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Bulk simulation access (up to 50 clients)</li>
+          <li><span class="check">✓</span> Basic risk dashboards &amp; exposure audits</li>
+          <li><span class="check">✓</span> OSA 2023 compliance monitoring</li>
+          <li><span class="check">✓</span> GDPR Right-to-be-Forgotten templates</li>
+          <li><span class="check">✓</span> LEPTS simulator dashboard access</li>
+          <li><span class="check">✓</span> Email support</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-outline">Get Started →</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-tag">Professional Tier</div>
+        <h3>Mid-Sized Firm / Charity</h3>
+        <p>For mid-sized recruitment agencies, immigration law firms, and charities requiring advanced simulation.</p>
+        <span class="price-amount">£499</span>
+        <div class="price-unit">per month · billed annually</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Everything in Basic, plus:</li>
+          <li><span class="check">✓</span> Advanced BSVFE scam forecasting</li>
+          <li><span class="check">✓</span> Multi-persona simulation (Recruiter, Visa Officer, Scammer)</li>
+          <li><span class="check">✓</span> Full API access &amp; integration support</li>
+          <li><span class="check">✓</span> Cloud analytics dashboard</li>
+          <li><span class="check">✓</span> Priority compliance support</li>
+          <li><span class="check">✓</span> RSPMF shadow profile reports</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-blue">Request Pilot →</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tag">Enterprise Tier</div>
+        <h3>Global Agency / Government</h3>
+        <p>For large recruitment conglomerates, NHS local councils, and government bodies requiring full white-label deployment.</p>
+        <span class="price-amount">Custom</span>
+        <div class="price-unit">avg £1,000+/month · bespoke SLA</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Everything in Professional, plus:</li>
+          <li><span class="check">✓</span> Full white-label deployment</li>
+          <li><span class="check">✓</span> Bespoke viewer persona templates</li>
+          <li><span class="check">✓</span> Safety Kiosk hardware bundle</li>
+          <li><span class="check">✓</span> Custom regulatory mapping layers</li>
+          <li><span class="check">✓</span> 24/7 technical support</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-outline">Enquire Now →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="faq-section" id="faq">
+  <div class="faq-container">
+    <div class="faq-header">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Common Questions</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h4>What exactly is the "digital exposure gap" that LifeShield Solutions solves?</h4>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        The digital exposure gap refers to the systemic disconnect between what individuals post and share online versus what external actors  recruiters, visa officers, and scammers  actually see and interpret about them. Currently, over 70% of UK employers screen social media during hiring, but most candidates lack any tools to see what a recruiter's "persona" actually detects. For immigrants, the UK's transition to eVisas means shadow profile inconsistencies can trigger unfair denials. For vulnerable users, AI-driven social engineering exploits behavioral patterns users don't even know they have. LifeShield closes this gap by simulating the observer's perspective before the user submits any application or engages with any unknown contact  shifting from reactive damage control to proactive digital empowerment.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h4>How does the Viewer Persona Twin Simulator (LEPTS) prevent digital red flags for jobseekers?</h4>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Traditional digital reputation tools tell users what to change generically  "delete old posts" or "update your LinkedIn." LEPTS simulates the specific perspective of the actual decision-maker evaluating them. When a user selects "Job Hunt," the engine generates an ephemeral AI twin of a recruiter persona  programmed with industry-specific behavioral templates  that scans the user's aggregated online footprint and produces a personalised "hire-risk" score within under 2 seconds. The report identifies invisible red flags such as: duplicate email addresses traceable to old usernames, social media post sentiment deviations, or engagement patterns that signal instability. The simulation outputs an Adaptive Digital Hygiene Playbook with specific one-click actions to resolve each risk before the application is submitted.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h4>Does LifeShield require replacing existing HR or immigration management systems?</h4>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        No. LifeShield is specifically designed as a software-first overlay that integrates with existing recruitment portals, immigration platforms, and banking apps via API and SDK packages. No replacement of existing HR-Tech, ATS, or immigration case management systems is required. For institutions, the platform deploys as a white-label "Digital Hygiene" layer within existing onboarding or application flows. For individual users, the web interface and community Safety Kiosks provide direct access. The modular architecture means a recruitment firm can enable only the "Hire-Risk" persona module, while an immigration consultancy can activate the "Visa Officer" simulation  without purchasing or deploying unnecessary components.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h4>How does LifeShield comply with UK GDPR and the Online Safety Act 2023 for user data?</h4>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        LifeShield was engineered within the UK regulatory ecosystem from day one. All shadow profile mapping and behavioral signal processing is governed by a privacy-by-design framework  ephemeral viewer twins exist only for the duration of a simulation and are immediately deleted post-session, ensuring no new permanent data is created. Cloud processing uses Microsoft Azure UK South data centres with full GDPR Article 17 compliance. The platform is registered as a Data Controller with the UK Information Commissioner's Office (ICO) and undergoes annual third-party penetration testing and ICO-aligned data protection audits. The RSPMF (Regulatory Shadow Profile Mapping Framework) maps all detected exposures directly against the Online Safety Act 2023 priority harm categories, providing users with plain-language compliance guidance rather than complex legal text.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h4>Will the platform affect my organisation's existing data workflows or staff workload?</h4>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        No. LifeShield is specifically engineered to augment, not replace, existing professional workflows. Recruitment agencies using LifeShield's "Hire-Risk" simulation see improved candidate placement rates as applicants arrive with pre-hardened digital profiles. Immigration firms report reduced application rework as clients clean inconsistencies before submission. The platform operates with sub-2-second latency for individual simulations and handles 15,000 simulation requests per day on current infrastructure. The AI handles approximately 80% of all simulation and playbook generation automatically; human expert oversight is reserved for complex edge cases only, maintaining human agency and full compliance with the ICO's Guidance on AI and Data Protection regarding meaningful human involvement in consequential decisions.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <h4>What is the current development status and what validation has been completed?</h4>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        LifeShield is at TRL 7  System Prototype Demonstration in Operational Environment  and is nearing TRL 8. The functional prototype has undergone rigorous testing across simulated real-world scenarios including job seeking, visa renewals, and scam recovery. Validated results include: successful generation of context-aware viewer twins for high-stakes life events, stable integration of public APIs for regulatory shadow profiling, full GDPR-compliant data handling with human-in-the-loop oversight, and scam prediction simulations generating forward-looking vulnerability scores from behavioral signal analysis. A novelty search confirmed no prior art maps personal behavioral signals to scam taxonomies with forward-looking simulation for individuals. Provisional patent registration is in progress with UKIPO for the LEPTS and BSVFE architectures. Active pilot discussions are underway with UK-based recruitment firms and immigration consultancies.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+
+    <div class="contact-left">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Request a Pilot or<br>Partnership Discussion</h2>
+      <div class="section-divider"></div>
+      <p>
+        Whether you are a recruitment agency, immigration law firm, local council, fintech partner, or community organisation  we would like to hear from you. Contact us to arrange a demonstration, discuss pilot opportunities, or explore licensing and partnership options.
+      </p>
+      <div class="contact-info-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info-text">
+          <strong>Email</strong>
+          <span>usman@lifeshieldsolutions.co.uk</span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">☎</div>
+        <div class="contact-info-text">
+          <strong>Phone</strong>
+          <span>+44 (0) 20 XXXX XXXX</span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">⚑</div>
+        <div class="contact-info-text">
+          <strong>Location</strong>
+          <span>London, United Kingdom</span>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">◈</div>
+        <div class="contact-info-text">
+          <strong>Target Sectors</strong>
+          <span>Recruitment Agencies · Immigration Consultancies · Local Councils · Fintech · HR-Tech Partners</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Organisation</label>
+          <input type="text" placeholder="Recruitment firm, law firm, council, or organisation">
+        </div>
+        <div class="form-group">
+          <label>I am a…</label>
+          <select>
+            <option value="">Select your role</option>
+            <option>Recruitment Director / HR Lead</option>
+            <option>Immigration Lawyer / Consultant</option>
+            <option>Local Council / Jobcentre Manager</option>
+            <option>Community Organisation / NGO</option>
+            <option>Fintech / Banking Platform</option>
+            <option>HR-Tech / Job Board Platform</option>
+            <option>Social Care / Charity Organisation</option>
+            <option>University / Career Services</option>
+            <option>Investor / Funder</option>
+            <option>Individual Seeking Protection</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your interest in LifeShield  demo request, pilot programme, partnership, or investment enquiry…"></textarea>
+        </div>
+        <button class="form-submit" type="button" onclick="this.textContent='Enquiry Sent ✓';this.style.background='linear-gradient(135deg,#155ACC,#0D3D8F)';">Send Enquiry →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-wrap">
+        <div class="logo-icon-sm">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L4 5.5V11C4 15.5 7.4 19.7 12 21C16.6 19.7 20 15.5 20 11V5.5L12 2Z" fill="#FFFFFF" opacity="0.9"/>
+            <path d="M9 11.5L11 13.5L15 9.5" stroke="#040A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">LifeShield<span> Solutions</span></span>
+      </div>
+      <p>
+        The UK's first AI-powered "Viewer Persona" Digital Risk Simulator  empowering 32 million jobseekers, 6 million immigrants, and millions of vulnerable users to take control of their digital footprint before high-stakes life events occur.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#platform">Technology</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Request Pilot</a>
+      <a href="#contact">Partnerships</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>LifeShield Solutions</span>. All rights reserved. UK Digital Safety Innovation.</p>
+    <p>Innovator Founder Business Plan  <span>Usman Mahmood</span>, Founder &amp; CEO</p>
+  </div>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+
+/* NAVBAR TOGGLE */
+const toggle = document.getElementById("menuToggle");
+const menu = document.getElementById("navMenu");
+toggle.addEventListener("click",()=>menu.classList.toggle("active"));
+document.querySelectorAll("#navMenu a").forEach(link=>{
+  link.addEventListener("click",()=>menu.classList.remove("active"));
+});
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener("click",function(e){
+    e.preventDefault();
+    const target=document.querySelector(this.getAttribute("href"));
+    if(target)target.scrollIntoView({behavior:"smooth"});
+  });
+});
+
+/* FAQ TOGGLE */
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains("open");
+  document.querySelectorAll(".faq-item").forEach(i=>i.classList.remove("open"));
+  if(!wasOpen)item.classList.add("open");
+}
+
+/* PLATFORM CARD TOGGLE */
+function toggleCard(id,btn){
+  const card=document.getElementById(id);
+  const isOpen=card.classList.contains("open");
+  card.classList.toggle("open");
+  btn.textContent=isOpen?"Learn More":"Show Less";
+}
+
+</script>
+</body>
+</html>
