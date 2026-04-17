@@ -995,27 +995,31 @@ html{font-family:'Source Sans 3',sans-serif;}
 <section class="contact-section" id="contact">
   <div class="contact-container">
 
+    <!-- LEFT SIDE (UNCHANGED) -->
     <div class="contact-left">
       <div class="section-label">Get In Touch</div>
       <h2 class="section-title">Request a Pilot or<br>Partnership Discussion</h2>
       <div class="section-divider"></div>
       <p>
-        Whether you are a recruitment agency, immigration law firm, local council, fintech partner, or community organisation  we would like to hear from you. Contact us to arrange a demonstration, discuss pilot opportunities, or explore licensing and partnership options.
+        Whether you are a recruitment agency, immigration law firm, local council, fintech partner, or community organisation — we would like to hear from you.
       </p>
+
       <div class="contact-info-item">
         <div class="contact-icon">✉</div>
         <div class="contact-info-text">
           <strong>Email</strong>
-          <span>usman@lifeshieldsolutions.co.uk</span>
+          <span>lifeshieldsolutionsuk@outlook.com</span>
         </div>
       </div>
+
       <div class="contact-info-item">
         <div class="contact-icon">☎</div>
         <div class="contact-info-text">
           <strong>Phone</strong>
-          <span>+44 (0) 20 XXXX XXXX</span>
+          <span>+44 7440 353 712 </span>
         </div>
       </div>
+
       <div class="contact-info-item">
         <div class="contact-icon">⚑</div>
         <div class="contact-info-text">
@@ -1023,6 +1027,7 @@ html{font-family:'Source Sans 3',sans-serif;}
           <span>London, United Kingdom</span>
         </div>
       </div>
+
       <div class="contact-info-item">
         <div class="contact-icon">◈</div>
         <div class="contact-info-text">
@@ -1032,23 +1037,35 @@ html{font-family:'Source Sans 3',sans-serif;}
       </div>
     </div>
 
+    <!-- RIGHT SIDE (FORM FIXED) -->
     <div class="contact-right">
-      <div class="contact-form">
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+
+        <!-- 🔑 ACCESS KEY -->
+        <input type="hidden" name="access_key" value="e2cb13fd-e1d7-481d-b444-de59b52d00fb">
+
+        <!-- OPTIONAL -->
+        <input type="hidden" name="subject" value="New Contact Enquiry - LifeShield">
+        <input type="hidden" name="from_name" value="LifeShield Website">
+
         <div class="form-group">
           <label>Full Name</label>
-          <input type="text" placeholder="Your full name">
+          <input type="text" name="name" placeholder="Your full name" required>
         </div>
+
         <div class="form-group">
           <label>Email Address</label>
-          <input type="email" placeholder="your@email.com">
+          <input type="email" name="email" placeholder="your@email.com" required>
         </div>
+
         <div class="form-group">
           <label>Organisation</label>
-          <input type="text" placeholder="Recruitment firm, law firm, council, or organisation">
+          <input type="text" name="organisation" placeholder="Recruitment firm, law firm, council, or organisation" required>
         </div>
+
         <div class="form-group">
           <label>I am a…</label>
-          <select>
+          <select name="role" required>
             <option value="">Select your role</option>
             <option>Recruitment Director / HR Lead</option>
             <option>Immigration Lawyer / Consultant</option>
@@ -1063,17 +1080,21 @@ html{font-family:'Source Sans 3',sans-serif;}
             <option>Other</option>
           </select>
         </div>
+
         <div class="form-group">
           <label>Message</label>
-          <textarea placeholder="Tell us about your interest in LifeShield  demo request, pilot programme, partnership, or investment enquiry…"></textarea>
+          <textarea name="message" placeholder="Tell us about your interest in LifeShield — demo request, pilot programme, partnership, or investment enquiry…" required></textarea>
         </div>
-        <button class="form-submit" type="button" onclick="this.textContent='Enquiry Sent ✓';this.style.background='linear-gradient(135deg,#155ACC,#0D3D8F)';">Send Enquiry →</button>
-      </div>
+
+        <button class="form-submit" type="submit">
+          Send Enquiry →
+        </button>
+
+      </form>
     </div>
 
   </div>
 </section>
-
 <!-- ===================== FOOTER ===================== -->
 <footer class="footer">
   <div class="footer-grid">
